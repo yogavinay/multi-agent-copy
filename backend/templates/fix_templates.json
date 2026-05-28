@@ -1,0 +1,43 @@
+{
+  "add_dependency": {
+    "strategy": "append_to_requirements",
+    "file": "requirements.txt",
+    "template": "{package}",
+    "version_detection": "from_error_message",
+    "description": "Add missing Python package to requirements.txt"
+  },
+  "fix_syntax": {
+    "strategy": "patch_file",
+    "rules": ["case_sensitive", "preserve_indentation"],
+    "description": "Fix syntax errors while preserving code structure"
+  },
+  "fix_test": {
+    "strategy": "patch_file",
+    "rules": ["preserve_test_structure", "maintain_assertions"],
+    "description": "Fix failing tests without changing test logic"
+  },
+  "fix_build": {
+    "strategy": "patch_file",
+    "rules": ["preserve_yaml_structure", "validate_yaml"],
+    "description": "Fix build configuration errors"
+  },
+  "fix_permissions": {
+    "strategy": "add_chmod_command",
+    "file": ".github/workflows/*.yml",
+    "template": "chmod +x {file_path}",
+    "description": "Add chmod command to fix permission errors"
+  },
+  "increase_timeout": {
+    "strategy": "update_yaml_value",
+    "file_pattern": "*.yml",
+    "key": "timeout-minutes",
+    "default_value": 30,
+    "description": "Increase timeout for long-running jobs"
+  },
+  "generic_fix": {
+    "strategy": "patch_file",
+    "rules": ["minimal_change", "preserve_formatting"],
+    "description": "Generic fix with minimal changes"
+  }
+}
+

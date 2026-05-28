@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cicd_healing_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - DATABASE_PATH=/app/cicd_healing.db
+    volumes:
+      - ./backend:/app
+      - backend_db:/app/data
+    restart: unless-stopped
+    networks:
+      - cicd_healing_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cicd_healing_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - cicd_healing_network
+
+volumes:
+  backend_db:
+
+networks:
+  cicd_healing_network:
+    driver: bridge
+
